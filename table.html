@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Restaurant Tables</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, Helvetica, sans-serif;}
+body{
+    background-image: url(img/Background2.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+
+
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  
+    padding: 15px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+.logo {
+    color: orange;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Menu */
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: black;
+    font-size: 19px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #f6b93b;
+}
+
+/* Hamburger */
+.menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu-icon {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+    
+        background:#f6b93b  ;
+        flex-direction: column;
+        text-align: center;
+        max-height: 0;
+        overflow: hidden;
+        transition: 0.3s;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    /* Show menu when checked */
+    .menu-toggle:checked + .menu-icon + .nav-links {
+        max-height: 300px;
+    }
+}
+
+h2{
+    margin:20px 0 10px;
+    text-align:center;
+    color: white;
+}
+
+.table-container{
+    overflow-x:auto;
+    margin-bottom:30px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:600px;
+    background:#fff;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+    border:1px solid #ddd;
+}
+
+th{
+    background:#333;
+    color:#fff;
+}
+
+tr:nth-child(even){background:#f9f9f9;}
+tr:hover{background:#f1f1f1;}
+
+/* Special styles for different table types */
+.menu th{background:#8B0000;}
+
+.booking th{background:#006400;}
+
+.bill th{background:#00008B;}
+
+/* Responsive tweaks */
+@media (max-width:600px){
+    th, td{
+        padding:8px;
+        font-size:12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+ 
+    <nav class="navbar">
+    <div class="logo">SOUL-BFRISTO</div>
+ <!-- Checkbox Hack -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+
+    <ul class="nav-links">
+        <li><a href="INDEX.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li> <a href="menu.html">Menu</a></li>
+        <li> <a href="review.html">Reviews</a></li>
+        <li>  <a href="table.html">Table</a></li>
+         <li> <a href="register.html">Register</a></li>
+    </ul>
+</nav>
+
+<h2>1. Restaurant Menu Table</h2>
+<div class="table-container">
+<table class="menu">
+<tr>
+<th>Item</th>
+<th>Category</th>
+<th>Price</th>
+</tr>
+<tr>
+<td>Biryani</td>
+<td>Main Course</td>
+<td>500 PKR</td>
+</tr>
+<tr>
+<td>Karahi</td>
+<td>Main Course</td>
+<td>1200 PKR</td>
+</tr>
+<tr>
+<td>Cold Drink</td>
+<td>Beverage</td>
+<td>150 PKR</td>
+</tr>
+</table>
+</div>
+
+<h2>2. Table Booking Details</h2>
+<div class="table-container">
+<table class="booking">
+<tr>
+<th>Name</th>
+<th>Guests</th>
+<th>Date</th>
+<th>Time</th>
+</tr>
+<tr>
+<td>Ali Khan</td>
+<td>4</td>
+<td>25 March</td>
+<td>8:00 PM</td>
+</tr>
+<tr>
+<td>Ahmed Raza</td>
+<td>2</td>
+<td>26 March</td>
+<td>9:00 PM</td>
+</tr>
+</table>
+</div>
+
+<h2>3. Billing Table</h2>
+<div class="table-container">
+<table class="bill">
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+<tr>
+<td>Biryani</td>
+<td>2</td>
+<td>500</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>Cold Drink</td>
+<td>3</td>
+<td>150</td>
+<td>450</td>
+</tr>
+<tr>
+<td colspan="3"><strong>Grand Total</strong></td>
+<td><strong>1450 PKR</strong></td>
+</tr>
+</table>
+</div>
+
+
+<br> <a href="INDEX.html">Back</a>
+
+</body>
+</html>
